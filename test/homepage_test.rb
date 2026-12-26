@@ -30,6 +30,18 @@ class HomepageTest < Minitest::Test
     assert_includes html, 'id="apps-content"'
   end
 
+  def test_mera_intro_has_the_same_signature_and_site_in_both_languages
+    {"index.html" => "메라", "en/index.html" => "Mera"}.each do |page, name|
+      html = built_page(page)
+      assert_includes html, "<h3>#{name}</h3>"
+      assert_includes html, 'data-mera-icon="/assets/images/mera-signature.png"'
+      assert_includes html, 'data-mera-url="https://meralife.app/"'
+      assert_includes html, 'src="/assets/images/mera-signature.png"'
+      refute_match(/메라 로그|Mera Log/, html)
+    end
+    assert File.file?(File.join(ROOT, "_site/assets/images/mera-signature.png"))
+  end
+
   def test_theme_is_applied_before_styles_and_exposed_as_a_control
     html = built_page("index.html")
     theme_script_position = html.index('localStorage.getItem("theme")')

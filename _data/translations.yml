@@ -26,9 +26,9 @@ ko:
     intro: "MinorLab의 목표는 삶의 질을 높이는 데 도움이 되는 앱과 서비스를 만드는 것입니다. 생활 습관과 수면 습관을 관리하고, 운동과 학습을 꾸준히 이어 가는 데 필요한 도구를 개발합니다."
     project_copy:
       rooty:
-        category: "습관 기록하기"
-        description: "하루에 한 일을 기록하고, 반복하는 습관을 돌아봅니다."
-        name: "메라 로그"
+        category: "일상 기록하기"
+        description: "하루를 기록하고, 나누고 싶은 순간을 골라 블로그에 발행하세요."
+        name: "메라"
       books:
         category: "읽은 책 기록하기"
         description: "책마다 메모를 남기고, 얼마나 읽었는지 독서 시간을 확인합니다."
@@ -300,9 +300,9 @@ en:
     intro: "Our goal at MinorLab is to build apps and services that help people improve their quality of life. We design tools to help people build everyday habits, improve their sleep routines, and keep up with exercise and learning."
     project_copy:
       rooty:
-        category: "Track your habits"
-        description: "Log what you do each day and look back at the habits you repeat."
-        name: "Mera Log"
+        category: "Keep a daily journal"
+        description: "Keep a daily log and share the moments you choose on your blog."
+        name: "Mera"
       books:
         category: "Keep a reading journal"
         description: "Save notes for each book and see how much time you spend reading."

@@ -1,4 +1,6 @@
 {%- assign t = site.data.translations[page.lang] -%}
+{%- assign mera_url = "https://meralife.app/" -%}
+{%- assign mera_icon = "/assets/images/mera-signature.png" | relative_url -%}
 
 <div class="home-noise" aria-hidden="true"></div>
 
@@ -24,6 +26,8 @@
   id="apps"
   data-apps-endpoint="{{ site.supabase.url }}/rest/v1/family_apps?is_active=eq.true&amp;order=sort_order.asc,name.asc"
   data-project-copy="{{ t.home.project_copy | jsonify | escape }}"
+  data-mera-icon="{{ mera_icon }}"
+  data-mera-url="{{ mera_url }}"
   data-support-label="{{ t.home.learn_more | escape }}"
   data-live-label="{{ t.home.live | escape }}"
   data-apps-key="{{ site.supabase.anon_key }}"
@@ -33,6 +37,17 @@
   <p class="home-apps-status" id="apps-loading" aria-live="polite">{{ t.apps.loading }}</p>
   <div class="home-projects" id="apps-content">
     <article class="home-project home-project--book" data-reveal>
+      <div class="home-project-kicker">
+        <span>{{ t.home.project_copy.rooty.category }}</span><span>{{ t.home.live }}</span>
+      </div>
+      <h3>{{ t.home.project_copy.rooty.name }}</h3>
+      <p>{{ t.home.project_copy.rooty.description }}</p>
+      <div class="home-project-links">
+        <a href="{{ mera_url }}" target="_blank" rel="noopener noreferrer">Web ↗</a>
+      </div>
+      <img class="home-project-image" src="{{ mera_icon }}" alt="" loading="lazy">
+    </article>
+    <article class="home-project home-project--up" data-reveal>
       <div class="home-project-kicker">
         <span>{{ t.home.project_copy.books.category }}</span><span>{{ t.home.live }}</span>
       </div>
@@ -44,7 +59,7 @@
       <div class="home-book-visual" aria-hidden="true"></div>
     </article>
 
-    <article class="home-project home-project--up" data-reveal>
+    <article class="home-project home-project--book" data-reveal>
       <div class="home-project-kicker">
         <span>{{ t.home.project_copy.upnow.category }}</span><span>{{ t.home.live }}</span>
       </div>

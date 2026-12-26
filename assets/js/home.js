@@ -67,6 +67,8 @@
 
   function createProject(app, index, projectCopy) {
     const copy = projectCopy[app.target];
+    const isMera = app.target === "rooty";
+    const icon = isMera ? appsSection.dataset.meraIcon : app.icon_url;
     const project = document.createElement("article");
     project.className = `home-project ${index % 2 === 0 ? "home-project--book" : "home-project--up"} is-visible`;
 
@@ -88,7 +90,7 @@
     addStoreLink(links, app.ios_url, "iOS");
     addStoreLink(links, app.macos_url, "macOS");
     addStoreLink(links, app.android_url, "Android");
-    addStoreLink(links, app.web_url, "Web");
+    addStoreLink(links, isMera ? appsSection.dataset.meraUrl : app.web_url, "Web");
 
     if (copy?.support) {
       const support = document.createElement("a");
@@ -98,10 +100,10 @@
     }
 
     project.append(kicker, title, description, links);
-    if (app.icon_url) {
+    if (icon) {
       const image = document.createElement("img");
       image.className = "home-project-image";
-      image.src = app.icon_url;
+      image.src = icon;
       image.alt = "";
       image.loading = "lazy";
       project.appendChild(image);
@@ -141,6 +143,6 @@
     }
   }
 
-  // Static fallback cards keep Mera Books and UpNow visible if the API is unavailable.
+  // 목록 응답이 없을 때는 서버가 렌더링한 기본 카드를 유지한다.
   loadApps();
 }());
